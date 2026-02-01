@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Shoe Store Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Shoes Brand</h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Step Into Style</h2>
+            <p>Discover comfortable and stylish shoes for every occasion.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+        <div class="slideshow">
+            <img src="photo5.jpg" alt="Hero Image 1" class="slide active">
+            <img src="photo6.jpg" alt="Hero Image 2" class="slide">
+            <img src="photo7.jpg" alt="Hero Image 3" class="slide">
+        </div>
+    </section>
+    
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>We are passionate about crafting high-quality shoes that combine comfort, durability, and fashion. Our brand focuses on innovative designs and sustainable materials to keep you moving. Founded with a vision to redefine footwear, we prioritize customer satisfaction and eco-friendly practices.</p>
+        </div>
+    </section>
+    
+    <section id="products" class="section">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="photo1.jpg" alt="Sneakers">
+                    <h3>Sneakers</h3>
+                    <p>Perfect for casual wear. Lightweight and breathable.</p>
+                    <span class="price">$50</span>
+                    <button class="btn">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="photo2.jpg" alt="Boots">
+                    <h3>Boots</h3>
+                    <p>Stylish and rugged for all terrains.</p>
+                    <span class="price">$80</span>
+                    <button class="btn">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="photo3.jpg" alt="Loafers">
+                    <h3>Loafers</h3>
+                    <p>Elegant and versatile for formal occasions.</p>
+                    <span class="price">$60</span>
+                    <button class="btn">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <img src="photo4.jpg" alt="Sandals">
+                    <h3>Sandals</h3>
+                    <p>Comfortable for summer adventures.</p>
+                    <span class="price">$40</span>
+                    <button class="btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form id="contact-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+            <div class="contact-info">
+                <p>Email: info@shoesbrand.com</p>
+                <p>Phone: (123) 456-7890</p>
+                <p>Address: 123 Shoe Street, City, State 12345</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Shoes Brand. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>// Slideshow for Hero Section
+let slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+}
+
+setInterval(nextSlide, 3000); // Change slide every 3 seconds
+
+// Contact Form Validation
+document.getElementById('contact-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    
+    if (name && email && message) {
+        alert('Thank you for your message! We will get back to you soon.');
+        // In a real site, send data to a server here
+        this.reset();
+    } else {
+        alert('Please fill in all fields.');
+    }
+});</script>
+</body>
+</html>
